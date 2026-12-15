@@ -32,10 +32,10 @@
 
 const ROSTER = {
   "gpt-6": {
-    label: "GPT-6",
+    label: "GPT-6.2 Sol",
     traits: { quality: 5, speed: 3, cheap: 2 },
     strengths: ["reasoning", "draft", "chat"],
-    inputPerMillion: 2.0, // GPT-6 Sol rates, checked 2026-11-08
+    inputPerMillion: 2.0, // GPT-6.2 Sol rates, checked 2026-12-15
     outputPerMillion: 10.0,
     note: "Frontier all-rounder.",
   },
@@ -48,12 +48,12 @@ const ROSTER = {
     note: "Built for computer use — 3x faster than the pricier tiers at it.",
   },
   "claude-opus-5": {
-    label: "Claude Opus 5",
+    label: "Claude Opus 5.5",
     traits: { quality: 5, speed: 3, cheap: 2 },
     strengths: ["code", "code-review", "reasoning", "draft"],
-    inputPerMillion: 5.0,
-    outputPerMillion: 25.0,
-    note: "The coding benchmark leader; writes ~90% of its own codebase's code.",
+    inputPerMillion: 4.0,
+    outputPerMillion: 20.0,
+    note: "Anthropic's current Opus: agentic coding and knowledge work.",
   },
   "claude-haiku-5-5": {
     label: "Claude Haiku 5.5",
@@ -63,13 +63,21 @@ const ROSTER = {
     outputPerMillion: 0.5,
     note: "Frontier-quality lineage at small-model speed and price.",
   },
-  "gemini-4-argon": {
-    label: "Gemini 4 Argon",
+  "gemini-4-carbon": {
+    label: "Gemini 4 Carbon",
     traits: { quality: 5, speed: 3, cheap: 3 },
     strengths: ["long-document", "rag", "reasoning"],
     inputPerMillion: 4.0,
     outputPerMillion: 20.0,
-    note: "Ties GPT-6 at the frontier; the long-context specialist.",
+    note: "Google's strongest Gemini 4; the long-context specialist.",
+  },
+  "gemini-4-neon": {
+    label: "Gemini 4 Neon",
+    traits: { quality: 5, speed: 4, cheap: 3 },
+    strengths: ["code", "reasoning", "agent"],
+    inputPerMillion: 3.0,
+    outputPerMillion: 15.0,
+    note: "Mid-tier price, near-frontier results: beat Opus 5 in Google's own testing.",
   },
   "mercury-3": {
     label: "Mercury 3",
