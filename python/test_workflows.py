@@ -53,20 +53,22 @@ def check_list(label, actual, expected):
 # --- 1. Live price table (checked 2026-11-08) ------------------------------
 check("price GPT-6 Sol in", MODELS["gpt-6"]["inputPerMillion"], 2, 2)
 check("price GPT-6 Sol out", MODELS["gpt-6"]["outputPerMillion"], 10, 2)
-check_str("label GPT-6 Sol", MODELS["gpt-6"]["label"], "GPT-6 Sol (frontier)")
-check("price Astra in", MODELS["gpt-6-astra"]["inputPerMillion"], 10, 2)
-check("price Astra out", MODELS["gpt-6-astra"]["outputPerMillion"], 50, 2)
-check("price Opus 5 in", MODELS["claude-opus-5"]["inputPerMillion"], 5, 2)
-check("price Opus 5 out", MODELS["claude-opus-5"]["outputPerMillion"], 25, 2)
+check_str("label GPT-6 Sol", MODELS["gpt-6"]["label"], "GPT-6.2 Sol (frontier)")
+check("price Astra in", MODELS["gpt-6-astra"]["inputPerMillion"], 8, 2)
+check("price Astra out", MODELS["gpt-6-astra"]["outputPerMillion"], 40, 2)
+check("price Opus 5 in", MODELS["claude-opus-5"]["inputPerMillion"], 4, 2)
+check("price Opus 5 out", MODELS["claude-opus-5"]["outputPerMillion"], 20, 2)
 check("price Haiku 5.5 in", MODELS["claude-haiku-5-5"]["inputPerMillion"], 0.1, 2)
 check("price Haiku 5.5 out", MODELS["claude-haiku-5-5"]["outputPerMillion"], 0.5, 2)
-check("price Gemini in", MODELS["gemini-4-argon"]["inputPerMillion"], 4, 2)
-check("price Gemini out", MODELS["gemini-4-argon"]["outputPerMillion"], 20, 2)
+check("price Gemini in", MODELS["gemini-4-carbon"]["inputPerMillion"], 4, 2)
+check("price Neon in", MODELS["gemini-4-neon"]["inputPerMillion"], 3, 2)
+check("price Gemini out", MODELS["gemini-4-carbon"]["outputPerMillion"], 20, 2)
+check("price Neon out", MODELS["gemini-4-neon"]["outputPerMillion"], 15, 2)
 check("price Mercury in", MODELS["mercury-3"]["inputPerMillion"], 0.2, 2)
 check("price Mercury out", MODELS["mercury-3"]["outputPerMillion"], 0.7, 2)
 check_str(
     "Gemini note is dated",
-    "dated" if re.search(r"1 Dec 2026", MODELS["gemini-4-argon"].get("priceNote", "")) else "undated",
+    "dated" if re.search(r"1 Dec 2026", MODELS["gemini-4-carbon"].get("priceNote", "")) else "undated",
     "dated",
 )
 check_str(

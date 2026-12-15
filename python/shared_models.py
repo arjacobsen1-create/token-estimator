@@ -18,24 +18,26 @@ def _round(x):
 
 MODELS = {
     "gpt-6": {
-        "label": "GPT-6 Sol (frontier)",
+        "label": "GPT-6.2 Sol (frontier)",
         "charsPerToken": 4.0,
         "inputPerMillion": 2.0,
         "outputPerMillion": 10.0,
         "tokenizer": "o200k_base",  # exact counting available for this family
+        "priceNote": "Prompts over 272K input tokens are charged at higher rates: $4 / $15.",
     },
     "gpt-6-astra": {
-        "label": "GPT-6 Astra (premium frontier)",
+        "label": "GPT-6.3 Astra (premium frontier)",
         "charsPerToken": 4.0,
-        "inputPerMillion": 10.0,
-        "outputPerMillion": 50.0,
+        "inputPerMillion": 8.0,
+        "outputPerMillion": 40.0,
         "tokenizer": "o200k_base",
+        "priceNote": "Prompts over 272K input tokens are charged at higher rates: $16 / $60.",
     },
     "claude-opus-5": {
-        "label": "Claude Opus 5 (frontier)",
+        "label": "Claude Opus 5.5 (frontier)",
         "charsPerToken": 3.9,
-        "inputPerMillion": 5.0,
-        "outputPerMillion": 25.0,
+        "inputPerMillion": 4.0,
+        "outputPerMillion": 20.0,
     },
     "claude-haiku-5-5": {
         "label": "Claude Haiku 5.5 (fast/cheap)",
@@ -44,12 +46,19 @@ MODELS = {
         "outputPerMillion": 0.5,
         "priceNote": "Rate for prompts up to 100K tokens; $0.50 / $2.50 above 100K.",
     },
-    "gemini-4-argon": {
-        "label": "Gemini 4 Argon (frontier)",
+    "gemini-4-carbon": {
+        "label": "Gemini 4 Carbon (frontier)",
         "charsPerToken": 4.1,
         "inputPerMillion": 4.0,
         "outputPerMillion": 20.0,
-        "priceNote": "Standard rate from 1 Dec 2026; introductory $2 / $10 through 30 Nov 2026.",
+        "priceNote": "Standard rate from 1 Dec 2026. Replaces Gemini 4 Argon, deprecated 15 Dec 2026; Argon requests now route to Carbon at this rate.",
+    },
+    "gemini-4-neon": {
+        "label": "Gemini 4 Neon (mid-tier)",
+        "charsPerToken": 4.1,
+        "inputPerMillion": 3.0,
+        "outputPerMillion": 15.0,
+        "priceNote": "Batch and Flex rates are half this: $1.50 / $7.50.",
     },
     "mercury-3": {
         "label": "Mercury 3 (diffusion, speed)",
