@@ -46,23 +46,25 @@ function checkArr(label, actual, expected) {
   }
 }
 
-// --- 1. Live price table (checked 2026-11-08) ------------------------------
+// --- 1. Live price table (checked 2026-12-15) ------------------------------
 check("price GPT-6 Sol in", core.MODELS["gpt-6"].inputPerMillion, 2, 2);
 check("price GPT-6 Sol out", core.MODELS["gpt-6"].outputPerMillion, 10, 2);
-checkStr("label GPT-6 Sol", core.MODELS["gpt-6"].label, "GPT-6 Sol (frontier)");
-check("price Astra in", core.MODELS["gpt-6-astra"].inputPerMillion, 10, 2);
-check("price Astra out", core.MODELS["gpt-6-astra"].outputPerMillion, 50, 2);
-check("price Opus 5 in", core.MODELS["claude-opus-5"].inputPerMillion, 5, 2);
-check("price Opus 5 out", core.MODELS["claude-opus-5"].outputPerMillion, 25, 2);
+checkStr("label GPT-6 Sol", core.MODELS["gpt-6"].label, "GPT-6.2 Sol (frontier)");
+check("price Astra in", core.MODELS["gpt-6-astra"].inputPerMillion, 8, 2);
+check("price Astra out", core.MODELS["gpt-6-astra"].outputPerMillion, 40, 2);
+check("price Opus 5 in", core.MODELS["claude-opus-5"].inputPerMillion, 4, 2);
+check("price Opus 5 out", core.MODELS["claude-opus-5"].outputPerMillion, 20, 2);
 check("price Haiku 5.5 in", core.MODELS["claude-haiku-5-5"].inputPerMillion, 0.1, 2);
 check("price Haiku 5.5 out", core.MODELS["claude-haiku-5-5"].outputPerMillion, 0.5, 2);
-check("price Gemini in", core.MODELS["gemini-4-argon"].inputPerMillion, 4, 2);
-check("price Gemini out", core.MODELS["gemini-4-argon"].outputPerMillion, 20, 2);
+check("price Gemini in", core.MODELS["gemini-4-carbon"].inputPerMillion, 4, 2);
+check("price Neon in", core.MODELS["gemini-4-neon"].inputPerMillion, 3, 2);
+check("price Gemini out", core.MODELS["gemini-4-carbon"].outputPerMillion, 20, 2);
+check("price Neon out", core.MODELS["gemini-4-neon"].outputPerMillion, 15, 2);
 check("price Mercury in", core.MODELS["mercury-3"].inputPerMillion, 0.2, 2);
 check("price Mercury out", core.MODELS["mercury-3"].outputPerMillion, 0.7, 2);
 checkStr(
   "Gemini note is dated",
-  /1 Dec 2026/.test(core.MODELS["gemini-4-argon"].priceNote || "") ? "dated" : "undated",
+  /1 Dec 2026/.test(core.MODELS["gemini-4-carbon"].priceNote || "") ? "dated" : "undated",
   "dated"
 );
 checkStr(
